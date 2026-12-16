@@ -1,11 +1,15 @@
 import asyncio
+import os
 from decimal import Decimal
+
+os.environ.setdefault("BOT_TOKEN", "123456:TEST_TOKEN")
+os.environ.setdefault("DATABASE_URL", "sqlite+aiosqlite:///:memory:")
+
 import pytest
 import pytest_asyncio
-from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
-
 from bot.database.base import Base
 from bot.database.models import Category, Product, Promocode, User
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 
 @pytest.fixture(scope="session")
@@ -50,8 +54,8 @@ async def sample_user(session: AsyncSession) -> User:
 @pytest_asyncio.fixture
 async def sample_category(session: AsyncSession) -> Category:
     cat = Category(
-        name="⚡️ Подписки & Premium",
-        emoji="⚡️",
+        name="Subscriptions & Premium",
+        emoji="⚡",
     )
     session.add(cat)
     await session.commit()
@@ -63,8 +67,8 @@ async def sample_category(session: AsyncSession) -> Category:
 async def sample_product(session: AsyncSession, sample_category: Category) -> Product:
     prod = Product(
         category_id=sample_category.id,
-        name="⭐️ Telegram Premium (12 мес)",
-        description="Лицензионная подписка на 1 год без входа в аккаунт.",
+        name="Telegram Premium (12 mo)",
+        description="1-year gift subscription without account login.",
         price=Decimal("2490.00"),
         stock=50,
         is_active=True,

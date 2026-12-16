@@ -1,7 +1,8 @@
 import math
 import subprocess
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H = 1280, 720
 FPS = 30

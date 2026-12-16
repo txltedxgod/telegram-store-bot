@@ -3,16 +3,18 @@ clean layout (no long dashes), dual UAH/USD pricing, and custom emojis.
 """
 from __future__ import annotations
 
+from collections.abc import Iterable
 from datetime import datetime
 from decimal import Decimal
-from typing import Iterable
 
 from bot.database.models import CartItem, Order, OrderStatus, Product, User
 from bot.utils.emojis import (
     EMOJI_ARROW_DOWN,
     EMOJI_CALENDAR,
     EMOJI_CARD,
+    EMOJI_CART,
     EMOJI_CHART,
+    EMOJI_CHAT,
     EMOJI_CHECK,
     EMOJI_COIN,
     EMOJI_CROSS,
@@ -29,11 +31,9 @@ from bot.utils.emojis import (
     EMOJI_PROFILE,
     EMOJI_STAR,
     EMOJI_TAG,
-    EMOJI_CHAT,
     EMOJI_UA,
     EMOJI_UK,
     EMOJI_WAVE,
-    EMOJI_CART,
     ce,
 )
 
@@ -61,7 +61,7 @@ def get_lang(user: User | None) -> str:
     return "uk"
 
 
-def money(value: Decimal | int | float | None) -> str:
+def money(value: Decimal | float | None) -> str:
     """Format price in UAH (₴) and USD ($), e.g. '1 150 ₴ ($27.71)'."""
     uah = Decimal(str(value or 0))
     whole = int(uah.to_integral_value())

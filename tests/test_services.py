@@ -1,14 +1,12 @@
 from decimal import Decimal
-import pytest
-from sqlalchemy.ext.asyncio import AsyncSession
 
+import pytest
 from bot.database.models import Category, Product, Promocode, User
 from bot.services import cart as cart_service
-from bot.services import categories as categories_service
 from bot.services import orders as orders_service
-from bot.services import products as products_service
 from bot.services import promocodes as promo_service
 from bot.services import users as users_service
+from sqlalchemy.ext.asyncio import AsyncSession
 
 
 @pytest.mark.asyncio
@@ -93,7 +91,7 @@ async def test_cart_and_order_flow(
     assert order.id is not None
     assert order.payment_method == "card_uah"
     # 20% of 4980 = 996. Total = 4980 - 996 = 3984
-    assert order.discount == Decimal("996")
+    assert order.discount == Decimal(996)
     assert order.total_price == Decimal("3984.00")
 
     # Cart should be empty after checkout

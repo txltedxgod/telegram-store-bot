@@ -40,7 +40,7 @@ class User(Base):
     username: Mapped[str | None] = mapped_column(String(64))
     full_name: Mapped[str | None] = mapped_column(String(255))
     balance: Mapped[Decimal] = mapped_column(
-        Numeric(12, 2), default=Decimal("0"), server_default="0"
+        Numeric(12, 2), default=Decimal(0), server_default="0"
     )
     referrer_id: Mapped[int | None] = mapped_column(
         ForeignKey("users.id", ondelete="SET NULL")
@@ -52,11 +52,11 @@ class User(Base):
         DateTime(timezone=True), server_default=func.now()
     )
 
-    orders: Mapped[list["Order"]] = relationship(back_populates="user")
-    cart_items: Mapped[list["CartItem"]] = relationship(
+    orders: Mapped[list[Order]] = relationship(back_populates="user")
+    cart_items: Mapped[list[CartItem]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )
-    referrals: Mapped[list["User"]] = relationship(
+    referrals: Mapped[list[User]] = relationship(
         backref="referrer", remote_side=lambda: [User.id], viewonly=True
     )
 
@@ -68,7 +68,7 @@ class Category(Base):
     name: Mapped[str] = mapped_column(String(128), unique=True)
     emoji: Mapped[str | None] = mapped_column(String(16))
 
-    products: Mapped[list["Product"]] = relationship(
+    products: Mapped[list[Product]] = relationship(
         back_populates="category", cascade="all, delete-orphan"
     )
 
@@ -93,7 +93,7 @@ class Product(Base):
         DateTime(timezone=True), server_default=func.now()
     )
 
-    category: Mapped["Category"] = relationship(back_populates="products")
+    category: Mapped[Category] = relationship(back_populates="products")
 
     @property
     def in_stock(self) -> bool:
@@ -115,8 +115,8 @@ class CartItem(Base):
     )
     quantity: Mapped[int] = mapped_column(Integer, default=1, server_default="1")
 
-    user: Mapped["User"] = relationship(back_populates="cart_items")
-    product: Mapped["Product"] = relationship(lazy="joined")
+    user: Mapped[User] = relationship(back_populates="cart_items")
+    product: Mapped[Product] = relationship(lazy="joined")
 
 
 class Order(Base):
@@ -132,9 +132,9 @@ class Order(Base):
         server_default=OrderStatus.pending.value,
         index=True,
     )
-    total_price: Mapped[Decimal] = mapped_column(Numeric(12, 2), default=Decimal("0"))
+    total_price: Mapped[Decimal] = mapped_column(Numeric(12, 2), default=Decimal(0))
     discount: Mapped[Decimal] = mapped_column(
-        Numeric(12, 2), default=Decimal("0"), server_default="0"
+        Numeric(12, 2), default=Decimal(0), server_default="0"
     )
     contact: Mapped[str | None] = mapped_column(String(255))
     comment: Mapped[str | None] = mapped_column(Text)
@@ -146,11 +146,11 @@ class Order(Base):
         DateTime(timezone=True), server_default=func.now(), index=True
     )
 
-    user: Mapped["User"] = relationship(back_populates="orders")
-    items: Mapped[list["OrderItem"]] = relationship(
+    user: Mapped[User] = relationship(back_populates="orders")
+    items: Mapped[list[OrderItem]] = relationship(
         back_populates="order", cascade="all, delete-orphan", lazy="selectin"
     )
-    promocode: Mapped["Promocode | None"] = relationship()
+    promocode: Mapped[Promocode | None] = relationship()
 
 
 class OrderItem(Base):
@@ -167,7 +167,7 @@ class OrderItem(Base):
     quantity: Mapped[int] = mapped_column(Integer, default=1)
     price: Mapped[Decimal] = mapped_column(Numeric(12, 2))
 
-    order: Mapped["Order"] = relationship(back_populates="items")
+    order: Mapped[Order] = relationship(back_populates="items")
 
     @property
     def subtotal(self) -> Decimal:
@@ -211,4 +211,4 @@ class Favorite(Base):
         DateTime(timezone=True), server_default=func.now()
     )
 
-    product: Mapped["Product"] = relationship(lazy="joined")
+    product: Mapped[Product] = relationship(lazy="joined")

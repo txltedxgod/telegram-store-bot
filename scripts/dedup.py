@@ -1,7 +1,9 @@
 import asyncio
-from sqlalchemy import select, delete
+
 from bot.database.engine import session_factory
 from bot.database.models import Category, Product
+from sqlalchemy import select
+
 
 async def main():
     async with session_factory() as session:

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime
 from decimal import Decimal
 
 from sqlalchemy import func, select
@@ -21,7 +21,7 @@ class Stats:
 
 
 async def collect(session: AsyncSession) -> Stats:
-    start_of_day = datetime.now(timezone.utc).replace(
+    start_of_day = datetime.now(UTC).replace(
         hour=0, minute=0, second=0, microsecond=0
     )
 

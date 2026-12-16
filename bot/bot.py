@@ -50,15 +50,6 @@ async def set_commands(bot: Bot) -> None:
         ],
         language_code="en",
     )
-    await bot.set_my_commands(
-        [
-            BotCommand(command="start", description="Запустить магазин"),
-            BotCommand(command="menu", description="Главное меню"),
-            BotCommand(command="ref", description="Реферальная ссылка"),
-            BotCommand(command="admin", description="Админ-панель"),
-        ],
-        language_code="ru",
-    )
 
 
 def create_dispatcher() -> Dispatcher:

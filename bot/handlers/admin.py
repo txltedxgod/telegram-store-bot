@@ -10,7 +10,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import BufferedInputFile, CallbackQuery, Message
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from bot.database.models import OrderStatus, User
+from bot.database.models import OrderStatus
 from bot.filters import IsAdmin
 from bot.keyboards.admin import (
     admin_menu,
