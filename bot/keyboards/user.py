@@ -7,7 +7,14 @@ from aiogram.enums import ButtonStyle
 from aiogram.types import InlineKeyboardMarkup
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 
-from bot.database.models import CartItem, Category, Favorite, Order, OrderStatus, Product
+from bot.database.models import (
+    CartItem,
+    Category,
+    Favorite,
+    Order,
+    OrderStatus,
+    Product,
+)
 from bot.keyboards.callbacks import (
     CartCB,
     CategoryCB,
@@ -37,7 +44,7 @@ from bot.utils.emojis import (
     EMOJI_UA,
     EMOJI_UK,
 )
-from bot.utils.texts import money, status_label
+from bot.utils.texts import money
 
 
 def get_category_custom_emoji(name: str) -> str:

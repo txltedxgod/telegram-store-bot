@@ -31,25 +31,28 @@ async def create_from_cart(
     comment: str | None,
     payment_method: str | None = "crypto",
     promocode: Promocode | None = None,
+    lang: str = "uk",
 ) -> Order:
     items: list[CartItem] = await cart_service.get_items(session, user_id)
     if not items:
-        raise CheckoutError("Корзина порожня" if contact != "en" else "Cart is empty")
+        raise CheckoutError("Cart is empty" if lang == "en" else "Кошик порожній")
 
     # Validate stock before committing.
     for item in items:
         if item.quantity > item.product.stock:
             raise CheckoutError(
-                f"Недостатньо товару «{item.product.name}» на складі"
+                f"Not enough stock for «{item.product.name}»"
+                if lang == "en"
+                else f"Недостатньо товару «{item.product.name}» на складі"
             )
 
     subtotal = cart_service.total(items)
-    discount = Decimal("0")
+    discount = Decimal(0)
     if promocode is not None and promocode.is_available:
         discount = (subtotal * Decimal(promocode.discount_percent) / Decimal(100)).quantize(
-            Decimal("1")
+            Decimal(1)
         )
-    total_price = max(Decimal("0"), subtotal - discount)
+    total_price = max(Decimal(0), subtotal - discount)
 
     order = Order(
         user_id=user_id,

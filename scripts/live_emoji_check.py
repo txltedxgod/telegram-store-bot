@@ -1,6 +1,7 @@
 import asyncio
 import os
 import sys
+
 from dotenv import load_dotenv
 
 load_dotenv(r"C:\Users\dev\.gemini\antigravity\scratch\tg_assistant\.env")
@@ -35,7 +36,7 @@ async def main():
         await orders_btn.click()
         await asyncio.sleep(2.0)
         orders_msg = (await client.get_messages(BOT_USERNAME, limit=1))[0]
-        print(f"\n--- ORDERS LIST MESSAGE ---")
+        print("\n--- ORDERS LIST MESSAGE ---")
         print(orders_msg.text or orders_msg.message)
         ces = [e for e in getattr(orders_msg, "entities", []) or [] if isinstance(e, MessageEntityCustomEmoji)]
         print(f"Orders Custom Emoji entities: {len(ces)}")
@@ -53,7 +54,7 @@ async def main():
             await order_detail_btn.click()
             await asyncio.sleep(2.0)
             detail_msg = (await client.get_messages(BOT_USERNAME, limit=1))[0]
-            print(f"\n--- ORDER DETAIL MESSAGE ---")
+            print("\n--- ORDER DETAIL MESSAGE ---")
             print(detail_msg.text or detail_msg.message)
             d_ces = [e for e in getattr(detail_msg, "entities", []) or [] if isinstance(e, MessageEntityCustomEmoji)]
             print(f"Order Detail Custom Emoji entities: {len(d_ces)}")

@@ -69,4 +69,4 @@ async def clear(session: AsyncSession, user_id: int) -> None:
 
 
 def total(items: list[CartItem]) -> Decimal:
-    return sum((Decimal(i.product.price) * i.quantity for i in items), Decimal("0"))
+    return sum((Decimal(i.product.price) * i.quantity for i in items), Decimal(0))

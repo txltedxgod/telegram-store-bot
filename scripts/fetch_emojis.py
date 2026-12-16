@@ -1,12 +1,16 @@
 import asyncio
 import os
 import sys
+
 from dotenv import load_dotenv
 
 load_dotenv(r"C:\Users\dev\.gemini\antigravity\scratch\tg_assistant\.env")
 from telethon import TelegramClient
-from telethon.tl.functions.messages import GetCustomEmojiDocumentsRequest, GetStickerSetRequest
-from telethon.tl.types import InputStickerSetID, DocumentAttributeSticker
+from telethon.tl.functions.messages import (
+    GetCustomEmojiDocumentsRequest,
+    GetStickerSetRequest,
+)
+from telethon.tl.types import DocumentAttributeSticker
 
 API_ID = int(os.getenv("API_ID", "0"))
 API_HASH = os.getenv("API_HASH", "")

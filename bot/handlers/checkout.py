@@ -221,7 +221,7 @@ async def _notify_admins_new_order(
         try:
             await message.bot.send_message(
                 admin_id,
-                f"🔔 Новий заказ <b>#{order_id}</b> ({method}) від "
+                f"New order <b>#{order_id}</b> ({method}) from "
                 f"{('@' + user.username) if user.username else user.telegram_id}",
                 parse_mode="HTML",
             )

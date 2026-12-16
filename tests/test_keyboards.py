@@ -1,4 +1,5 @@
 from decimal import Decimal
+
 from bot.database.models import Category, Product
 from bot.keyboards.user import (
     back_home,

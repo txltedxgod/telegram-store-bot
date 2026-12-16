@@ -1,11 +1,12 @@
 import asyncio
 import os
 import sys
+
 from dotenv import load_dotenv
 
 load_dotenv(r"C:\Users\dev\.gemini\antigravity\scratch\telegram-store-bot\.env")
-from aiogram import Bot
 import bot.utils.emojis as em
+from aiogram import Bot
 
 sys.stdout.reconfigure(encoding="utf-8")
 
